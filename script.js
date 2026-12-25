@@ -29,15 +29,25 @@ setInterval(showText, 6000);
 const musicBtn = document.getElementById("music-btn");
 const music = document.getElementById("bg-music");
 
-let playing = false;
+function syncMusicButton() {
+    musicBtn.setAttribute("aria-pressed", String(!music.paused && !music.ended && !music.error));
+}
 
-musicBtn.addEventListener("click", () => {
-    if (!playing) {
-        music.play();
-        musicBtn.style.background = "rgba(255,255,255,0.30)";
-    } else {
+music.addEventListener("play", syncMusicButton);
+music.addEventListener("pause", syncMusicButton);
+music.addEventListener("ended", syncMusicButton);
+music.addEventListener("error", syncMusicButton);
+
+musicBtn.addEventListener("click", async () => {
+    if (!music.paused) {
         music.pause();
-        musicBtn.style.background = "rgba(255,255,255,0.15)";
+        return;
     }
-    playing = !playing;
+
+    try {
+        await music.play();
+    } catch (error) {
+        syncMusicButton();
+        console.warn("Не удалось воспроизвести музыку", error);
+    }
 });

@@ -68,17 +68,41 @@ body {
     top: calc(20px + env(safe-area-inset-top));
     right: 20px;
     z-index: 5;
-    font-size: 22px;
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
     border: none;
-    padding: 10px 14px;
-    border-radius: 14px;
+    border-radius: 50%;
     background: rgba(255, 255, 255, 0.15);
     color: white;
     backdrop-filter: blur(8px);
     cursor: pointer;
-    transition: 0.3s;
+    transition: background-color 0.3s;
 }
 
-.music-btn:hover {
-    background: rgba(255, 255, 255, 0.30);
+.music-btn::before {
+    content: "";
+    width: 16px;
+    height: 18px;
+    background: currentColor;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+    transform: translateX(2px);
+}
+
+.music-btn[aria-pressed="true"] {
+    background-color: rgba(255, 255, 255, 0.30);
+}
+
+.music-btn[aria-pressed="true"]::before {
+    width: 6px;
+    border-inline: 4px solid currentColor;
+    background: transparent;
+    clip-path: none;
+    transform: none;
+}
+
+.music-btn:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
 }
