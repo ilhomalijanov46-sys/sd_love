@@ -13,7 +13,7 @@
     <link rel="apple-touch-icon" sizes="512x512" href="icon.png">
 
     <!-- Manifest -->
-    <link rel="manifest" href="manifest.json">
+    <link rel="manifest" href="manifest.json?v=2">
 
     <!-- Шрифты -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -49,6 +49,12 @@
     </div>
 
     <script src="script.js?v=20261226"></script>
+    <script>
+        if ("serviceWorker" in navigator) {
+            navigator.serviceWorker.register("./service-worker.js", { updateViaCache: "none" })
+                .catch(error => console.warn("Не удалось настроить обновление сайта", error));
+        }
+    </script>
 </body>
 
 </html>
