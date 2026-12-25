@@ -1,5 +1,15 @@
 /* Фразы */
-const texts = [
+const originalTexts = [
+    "Ты — мой самый тёплый человек",
+    "Я люблю тебя больше с каждым днём",
+    "С тобой даже тишина становится уютной",
+    "Ты — моё вдохновение",
+    "Ты — моё счастье",
+    "Ты — моя нежность",
+    "Ты — моё навсегда"
+];
+
+const currentTexts = [
     "Ты была самым тёплым человеком в моей жизни.",
     "Тогда казалось, что с каждым днём я любил тебя всё сильнее.",
     "С тобой даже тишина была уютной.",
@@ -11,6 +21,7 @@ const texts = [
 ];
 
 let index = 0;
+const texts = document.body.classList.contains("memories") ? originalTexts : currentTexts;
 const textEl = document.getElementById("text");
 
 function showText() {

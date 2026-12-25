@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8" />
+
+    <!-- iPhone оптимизация -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+    <title>For You ❤️</title>
+
+    <!-- Иконка для iPhone -->
+    <link rel="apple-touch-icon" sizes="512x512" href="icon.png">
+
+    <!-- Manifest -->
+    <link rel="manifest" href="manifest.json?v=2">
+
+    <!-- Шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Montserrat:wght@300;400&display=swap"
+        rel="stylesheet" />
+
+    <link rel="stylesheet" href="style.css?v=4" />
+
+    <!-- PWA режим -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+</head>
+
+<body class="memories">
+
+    <div class="background" aria-hidden="true"></div>
+    <div class="overlay" aria-hidden="true"></div>
+
+    <a class="theme-link" href="./" aria-label="Вернуться к нынешней версии">
+        <img src="piglet.svg" alt="" width="36" height="36">
+    </a>
+
+    <!-- Музыка -->
+    <button id="music-btn" class="music-btn" type="button" aria-label="Музыка" aria-pressed="false"></button>
+    <audio id="bg-music" src="memories.mp3" loop></audio>
+
+    <!-- Основной текст -->
+    <div class="content-wrapper">
+        <div id="text" class="text"></div>
+    </div>
+
+    <!-- Таймер -->
+    <div class="timer-fixed">
+        <div class="timer-title">Мы уже вместе <span class="heart">💗</span></div>
+        <div id="love-timer" class="timer-value"></div>
+    </div>
+
+    <script src="script.js?v=20261226-4"></script>
+    <script src="memories.js"></script>
+    <script>
+        if ("serviceWorker" in navigator) {
+            navigator.serviceWorker.register("./service-worker.js", { updateViaCache: "none" })
+                .catch(error => console.warn("Не удалось настроить обновление сайта", error));
+        }
+    </script>
+</body>
+
+</html>

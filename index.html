@@ -22,7 +22,7 @@
         href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Montserrat:wght@300;400&display=swap"
         rel="stylesheet" />
 
-    <link rel="stylesheet" href="style.css?v=3" />
+    <link rel="stylesheet" href="style.css?v=4" />
 
     <!-- PWA режим -->
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -31,6 +31,10 @@
 </head>
 
 <body>
+
+    <a class="theme-link" href="memories.html" aria-label="Открыть прежнюю версию">
+        <img src="piglet.svg" alt="" width="36" height="36">
+    </a>
 
     <!-- Музыка -->
     <button id="music-btn" class="music-btn" type="button" aria-label="Музыка" aria-pressed="false"></button>
@@ -48,7 +52,7 @@
         <div class="timer-value">2 г 2 мес 8 дн 20 ч 16 мин 0 сек</div>
     </div>
 
-    <script src="script.js?v=20261226-3"></script>
+    <script src="script.js?v=20261226-4"></script>
     <script>
         if ("serviceWorker" in navigator) {
             navigator.serviceWorker.register("./service-worker.js", { updateViaCache: "none" })
